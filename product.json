@@ -1,0 +1,53 @@
+{
+  "name": "RepLog",
+  "shortName": "RepLog",
+  "tagline": "Local-first strength training log with AI weekly plans",
+  "description": "Log a strength workout in seconds, watch the per-exercise trend curve, and get an AI weekly plan built from your own recent history. Bring your own Gemini key: requests go directly from your browser to the provider. All data stays on your device. No servers, no accounts, no telemetry.",
+  "theme": "#4f46e5",
+  "category": "Health and Fitness",
+  "price": 29.99,
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Log up to 25 sets per week, plus 3 AI weekly plans per month", "aiLimit": "up to 3 AI weekly plans per month" },
+  "pro": { "text": "Everything in Free, no weekly or monthly limits, plus CSV import/export and a custom exercise library", "price": "$29.99 once" },
+  "features": [
+    "Log a set in seconds: exercise, sets, reps, weight and RPE",
+    "Training history with per-exercise trend curves",
+    "AI weekly plan built from your own recent history (bring your own Gemini key)",
+    "Recovery hint based on recent training volume (training reference only, not medical advice)",
+    "Custom exercise library (Pro)",
+    "CSV import and export of your whole training log (Pro)",
+    "All data stays on your device (IndexedDB, offline first)",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB); nothing is uploaded" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini - we are not in the middle" },
+    { "label": "Import / Export", "value": "CSV import and export in clean columns (Pro)" },
+    { "label": "Price", "value": "$29.99 one-time (Pro); Free tier with soft weekly and monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "RepLog vs subscription training loggers",
+    "headers": ["RepLog", "Subscription loggers"],
+    "rows": [
+      ["$29.99 once", "$35-60/year"],
+      ["100% on-device log", "Cloud account required"],
+      ["AI plan with your own key", "AI bundled in the subscription"]
+    ]
+  },
+  "faq": [
+    { "q": "Where is my training data stored?", "a": "On your device in IndexedDB. Nothing is uploaded, and the app works offline." },
+    { "q": "How does the AI weekly plan work?", "a": "Yes - it uses a bring-your-own-key model. Your recent history is sent straight from your browser to the provider you configure (Gemini); we are not in the middle and we do not store the request." },
+    { "q": "Is this medical advice?", "a": "No. RepLog is a training log and a planning aid. The recovery hint is a simple volume threshold, not a medical diagnosis. Training reference only." },
+    { "q": "Is there a free version?", "a": "Yes - up to 25 sets per week and 3 AI weekly plans per month are free. Pro removes the limits and adds CSV import/export and a custom exercise library." },
+    { "q": "How much is Pro?", "a": "$29.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + a fully on-device training log + an AI weekly plan built from your own history.",
+  "keywords": ["strength training", "workout log", "gym log", "reps", "sets", "RPE", "progressive overload", "weekly plan", "local", "offline", "privacy", "ai workout plan"],
+  "jsonldType": "SoftwareApplication",
+  "social": "RepLog: log strength training locally and get an AI weekly plan from your own history, $29.99 once, no accounts.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
