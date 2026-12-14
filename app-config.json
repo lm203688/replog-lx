@@ -1,6 +1,15 @@
 {
   "name": "RepLog",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "replog", "pro"],
+  "modules": [
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "replog",
+    "pro"
+  ],
   "primaryTab": "replog",
   "modulesCfg": {
     "db": {
@@ -12,9 +21,18 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "date", "keyPath": "date" },
-            { "name": "exercise", "keyPath": "exercise" },
-            { "name": "updatedAt", "keyPath": "updatedAt" }
+            {
+              "name": "date",
+              "keyPath": "date"
+            },
+            {
+              "name": "exercise",
+              "keyPath": "exercise"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
           ]
         },
         {
@@ -22,8 +40,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "name", "keyPath": "name" },
-            { "name": "updatedAt", "keyPath": "updatedAt" }
+            {
+              "name": "name",
+              "keyPath": "name"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
           ]
         }
       ]
@@ -31,14 +55,46 @@
     "stats": {
       "source": "workouts",
       "metrics": [
-        { "key": "count", "label": "Sets logged", "op": "count" },
-        { "key": "rpe", "label": "Avg RPE", "op": "avg", "field": "rpe" },
-        { "key": "weight", "label": "Top weight (kg)", "op": "max", "field": "weight" }
+        {
+          "key": "count",
+          "label": "Sets logged",
+          "op": "count"
+        },
+        {
+          "key": "rpe",
+          "label": "Avg RPE",
+          "op": "avg",
+          "field": "rpe"
+        },
+        {
+          "key": "weight",
+          "label": "Top weight (kg)",
+          "op": "max",
+          "field": "weight"
+        }
       ],
-      "table": { "title": "By exercise", "columns": ["Exercise", "Sets", "Top weight"], "rows": "cat", "groupBy": "exercise", "sumField": "weight" }
+      "table": {
+        "title": "By exercise",
+        "columns": [
+          "Exercise",
+          "Sets",
+          "Top weight"
+        ],
+        "rows": "cat",
+        "groupBy": "exercise",
+        "sumField": "weight"
+      }
     },
     "csv-export": {
-      "columns": ["date", "exercise", "sets", "reps", "weight", "rpe", "createdAt"],
+      "columns": [
+        "date",
+        "exercise",
+        "sets",
+        "reps",
+        "weight",
+        "rpe",
+        "createdAt"
+      ],
       "source": "workouts",
       "fileName": "replog-workouts.csv",
       "jsonFileName": "replog-workouts.json"
@@ -46,22 +102,98 @@
     "settings": {
       "storageKey": "replog_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "replog_ai_", "max": 3 },
-    "replog": { "weeklySets": 25 }
+    "limit": {
+      "prefix": "replog_ai_",
+      "max": 3
+    },
+    "replog": {
+      "weeklySets": 25
+    }
   },
   "ai": {
-    "required": ["days"],
+    "required": [
+      "days"
+    ],
     "prompt": "You are a strength training coach. Based on the recent training history below, write a weekly plan for the coming week. Use the actual exercises and weight levels from the history where available. Respond with JSON only: {\"days\":[{\"day\":\"Monday\",\"focus\":\"Push\",\"exercises\":[{\"exercise\":\"Bench Press\",\"sets\":4,\"reps\":8,\"weight\":80,\"notes\":\"RPE 8\"}]}]}. Do not invent exercises or weights. Return JSON only.",
     "mock": {
       "days": [
-        { "day": "Monday", "focus": "Push", "exercises": [ { "exercise": "Bench Press", "sets": 4, "reps": 8, "weight": 80, "notes": "RPE 8" }, { "exercise": "Overhead Press", "sets": 3, "reps": 8, "weight": 45, "notes": "RPE 8" } ] },
-        { "day": "Wednesday", "focus": "Pull", "exercises": [ { "exercise": "Deadlift", "sets": 3, "reps": 5, "weight": 110, "notes": "RPE 8" }, { "exercise": "Pull Up", "sets": 3, "reps": 8, "weight": 0, "notes": "RPE 7" } ] },
-        { "day": "Friday", "focus": "Legs", "exercises": [ { "exercise": "Squat", "sets": 4, "reps": 6, "weight": 95, "notes": "RPE 8" }, { "exercise": "Romanian Deadlift", "sets": 3, "reps": 8, "weight": 70, "notes": "RPE 7" } ] }
+        {
+          "day": "Monday",
+          "focus": "Push",
+          "exercises": [
+            {
+              "exercise": "Bench Press",
+              "sets": 4,
+              "reps": 8,
+              "weight": 80,
+              "notes": "RPE 8"
+            },
+            {
+              "exercise": "Overhead Press",
+              "sets": 3,
+              "reps": 8,
+              "weight": 45,
+              "notes": "RPE 8"
+            }
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "focus": "Pull",
+          "exercises": [
+            {
+              "exercise": "Deadlift",
+              "sets": 3,
+              "reps": 5,
+              "weight": 110,
+              "notes": "RPE 8"
+            },
+            {
+              "exercise": "Pull Up",
+              "sets": 3,
+              "reps": 8,
+              "weight": 0,
+              "notes": "RPE 7"
+            }
+          ]
+        },
+        {
+          "day": "Friday",
+          "focus": "Legs",
+          "exercises": [
+            {
+              "exercise": "Squat",
+              "sets": 4,
+              "reps": 6,
+              "weight": 95,
+              "notes": "RPE 8"
+            },
+            {
+              "exercise": "Romanian Deadlift",
+              "sets": 3,
+              "reps": 8,
+              "weight": 70,
+              "notes": "RPE 7"
+            }
+          ]
+        }
       ]
     }
   },
@@ -71,7 +203,7 @@
   },
   "vendorFsrs": false,
   "vendorPdfjs": false,
-  "buyoutLink": "",
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9s32ge4bqdea78mx80reh7h",
   "proKey": "replog",
-  "proPrice": "$29.99"
+  "proPrice": "29.99"
 }
