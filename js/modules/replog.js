@@ -71,7 +71,7 @@ export function makeReplog(config, ctx) {
     if (!isFinite(sets) || sets <= 0) return { ok: false, error: 'Enter a positive set count.' };
     if (!isFinite(reps) || reps <= 0) return { ok: false, error: 'Enter a positive rep count.' };
     if (!isPro() && week.remaining() <= 0) {
-      return { ok: false, error: 'Weekly set limit reached (up to ' + week.max + ' per week). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Weekly set limit reached (up to ' + week.max + ' per week). Pro removes the limit.' };
     }
     const row = {
       date: String(rec.date || isoDay()),
@@ -129,7 +129,7 @@ export function makeReplog(config, ctx) {
 
   async function generatePlan(opts) {
     if (!isPro() && aiLimit.remaining() <= 0) {
-      return { ok: false, error: 'AI weekly plan limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'AI weekly plan limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     const history = await recentText(28);
     const apiKey = (ctx && ctx.settings && ctx.settings.getKey && ctx.settings.getKey()) || '';
@@ -168,7 +168,7 @@ export function makeReplog(config, ctx) {
   }
 
   async function csvImport(text) {
-    if (!isPro()) return { ok: false, error: 'CSV import is a Pro feature \u2014 coming soon.' };
+    if (!isPro()) return { ok: false, error: 'CSV import is a Pro feature.' };
     const rows = parseCsv(text).filter((r) => r.exercise && Number(r.sets) > 0);
     if (!rows.length) return { ok: false, error: 'No valid rows found. Expected columns: date, exercise, sets, reps, weight, rpe.' };
     let n = 0;
@@ -180,7 +180,7 @@ export function makeReplog(config, ctx) {
   }
 
   function csvExport() {
-    if (!isPro()) return { ok: false, error: 'CSV export is a Pro feature \u2014 coming soon.' };
+    if (!isPro()) return { ok: false, error: 'CSV export is a Pro feature.' };
     if (ctx && ctx.csvExport) { ctx.csvExport.downloadCsv(); return { ok: true }; }
     return { ok: false, error: 'Export unavailable.' };
   }
@@ -192,7 +192,7 @@ export function makeReplog(config, ctx) {
   }
 
   async function addExercise(name) {
-    if (!isPro()) return { ok: false, error: 'Custom exercise library is a Pro feature \u2014 coming soon.' };
+    if (!isPro()) return { ok: false, error: 'Custom exercise library is a Pro feature.' };
     const n = String(name || '').trim();
     if (!n) return { ok: false, error: 'Enter an exercise name.' };
     const id = await ctx.db.add('exercises', { name: n, createdAt: nowIso(), updatedAt: nowIso() });
@@ -276,7 +276,7 @@ export function makeReplog(config, ctx) {
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
     const show = (t) => { q('status').textContent = t || ''; };
     const showData = (t) => { q('dataStatus').textContent = t || ''; };
-    if (!pro) show('Free: up to ' + week.max + ' sets/week \u00b7 up to ' + aiLimit.max + ' AI plans/month. ' + (!cfg.buyoutLink ? 'Pro is coming soon.' : 'Upgrade to Pro for no limits.'));
+    if (!pro) show('Free: up to ' + week.max + ' sets/week \u00b7 up to ' + aiLimit.max + ' AI plans/month. ' + (!cfg.buyoutLink ? '' : 'Upgrade to Pro for no limits.'));
 
     async function renderMeta() {
       const remaining = isPro() ? '\u221e' : week.remaining();
